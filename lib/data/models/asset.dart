@@ -11,6 +11,7 @@ abstract class Asset with _$Asset {
     required double balance,
     required String label,
     required String icon,
+    required String id,
   }) = _Asset;
 
   factory Asset.fromJson(Map<String, dynamic> json) => _$AssetFromJson(json);

@@ -4,18 +4,21 @@
         {
             "currency":"eth",
             "label":"Ethereum",
+            "id":"eth-ethereum",
             "balance":123,
             "icon":"https://cdn.ok-ex.io/coins/128/color/eth.png"
         },
         {
             "currency":"btc",
             "label":"Bitcoin",
+            "id":"btc-bitcoin",
             "balance":0.04,
             "icon":"https://cdn.ok-ex.io/coins/128/color/btc.png"
         },
         {
             "currency":"usdt",
             "label":"Tether",
+            "id":"usdt-tether",
             "balance":43,
             "icon":"https://cdn.ok-ex.io/coins/128/color/usdt.png"
         }

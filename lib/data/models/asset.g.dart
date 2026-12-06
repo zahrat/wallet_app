@@ -11,6 +11,7 @@ _Asset _$AssetFromJson(Map<String, dynamic> json) => _Asset(
   balance: (json['balance'] as num).toDouble(),
   label: json['label'] as String,
   icon: json['icon'] as String,
+  id: json['id'] as String,
 );
 
 Map<String, dynamic> _$AssetToJson(_Asset instance) => <String, dynamic>{
@@ -18,6 +19,7 @@ Map<String, dynamic> _$AssetToJson(_Asset instance) => <String, dynamic>{
   'balance': instance.balance,
   'label': instance.label,
   'icon': instance.icon,
+  'id': instance.id,
 };
 
 const _$CurrencyEnumMap = {
