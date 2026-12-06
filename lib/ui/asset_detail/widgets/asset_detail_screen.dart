@@ -31,7 +31,7 @@ class _AssetDetailScreenState extends ConsumerState<AssetDetailScreen> {
         data: (loadedWallet) {
           final viewModel = ref.read(transactionViewModelProvider.notifier);
           final currencyProvider = ref.read(
-            currencyRepositoryProvider(asset.currency).future,
+            currencyRepositoryProvider(asset.id).future,
           );
           final getAssetBalance = viewModel.getAssetBalance;
           final transactions = viewModel.getTransactions(

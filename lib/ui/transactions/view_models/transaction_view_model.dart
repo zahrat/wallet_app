@@ -67,7 +67,7 @@ class TransactionViewModel extends AsyncNotifier<WalletModel> {
     );
 
     final currencyPrice = await ref.watch(
-      currencyRepositoryProvider(currency).future,
+      currencyRepositoryProvider(asset.id).future,
     );
     return asset.balance * currencyPrice;
   }

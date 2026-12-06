@@ -1,13 +1,15 @@
+import 'package:dio/dio.dart';
+import 'package:wallet_app/config/dio_client.dart';
+import 'package:wallet_app/data/models/tickers_response.dart';
+
 class CurrencyService {
-  static Future<double> fetchEthCurrentPrice() {
-    return Future.delayed(Duration(seconds: 5), () => 2700);
-  }
-
-  static Future<double> fetchBtcCurrentPrice() {
-    return Future.delayed(Duration(seconds: 5), () => 85000);
-  }
-
-  static Future<double> fetchUsdtPrice() {
-    return Future.delayed(Duration(seconds: 5), () => 0.9999);
+  static Future<double> fetchPriceByAssetId(String assetId) async {
+    Response response = await dioClient.get("tickers/$assetId");
+    try {
+      final tickersResponse = TickersResponse.fromJson(response.data);
+      return tickersResponse.quotes.usd.price;
+    } catch (e) {
+      return 0;
+    }
   }
 }
