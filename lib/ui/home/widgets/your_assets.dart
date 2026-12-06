@@ -55,7 +55,8 @@ class YourAssets extends StatelessWidget {
                               onTapAsset: () => onTap(asset),
                               loadingBalance:
                                   snapshot.connectionState ==
-                                  ConnectionState.waiting,
+                                      ConnectionState.waiting &&
+                                  !snapshot.hasData,
                             );
                           },
                     );

@@ -61,7 +61,8 @@ class TransactionList extends StatelessWidget {
                               balance: snapshot.hasData ? balance : 0,
                               loadingBalance:
                                   snapshot.connectionState ==
-                                  ConnectionState.waiting,
+                                      ConnectionState.waiting &&
+                                  !snapshot.hasData,
                             );
                           },
                     );
