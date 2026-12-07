@@ -21,6 +21,11 @@ class _AssetDetailScreenState extends ConsumerState<AssetDetailScreen> {
   @override
   Widget build(BuildContext context) {
     final Asset asset = GoRouterState.of(context).extra! as Asset;
+
+    ref.listen(transactionViewModelProvider, (previous, next) {
+      showProviderError(context, ref, previous, next, null);
+    });
+
     final wallet = ref.watch(transactionViewModelProvider);
     final localizations = AppLocalizations.of(context);
 

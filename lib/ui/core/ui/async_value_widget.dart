@@ -10,6 +10,8 @@ class AsyncValueView<T> extends StatelessWidget {
     required this.data,
     this.loadWidget,
     this.onRetry,
+    this.showError = true,
+    this.previousValue,
     super.key,
   });
 
@@ -17,6 +19,8 @@ class AsyncValueView<T> extends StatelessWidget {
   final Widget Function(T data) data;
   final Widget? loadWidget;
   final VoidCallback? onRetry;
+  final bool showError;
+  final double? previousValue;
 
   @override
   Widget build(BuildContext context) {
@@ -26,7 +30,7 @@ class AsyncValueView<T> extends StatelessWidget {
       context,
     ).textTheme.titleLarge?.copyWith(color: Colors.red);
 
-    if (value.isLoading || value.isRefreshing || value.isReloading) {
+    if (value.isLoading && !value.hasValue) {
       return loadWidget ??
           const Row(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -34,7 +38,8 @@ class AsyncValueView<T> extends StatelessWidget {
           );
     }
     return value.when(
-      skipLoadingOnRefresh: true,
+      // skipLoadingOnRefresh: true,
+      // skipLoadingOnReload: true,
       data: data,
       loading: () =>
           loadWidget ??
@@ -42,19 +47,22 @@ class AsyncValueView<T> extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [LoadIndicator()],
           ),
-      error: (error, _) => SizedBox(
-        width: double.maxFinite,
-        child: Column(
-          spacing: Spacing.xxl,
-          crossAxisAlignment: CrossAxisAlignment.center,
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            SizedBox(height: 50),
-            AppText(text: error.toString(), style: errorStyle),
-            if (onRetry != null) AppButton(onTap: onRetry, text: retryTxt),
-          ],
-        ),
-      ),
+      error: (error, _) => showError
+          ? SizedBox(
+              width: double.maxFinite,
+              child: Column(
+                spacing: Spacing.xxl,
+                crossAxisAlignment: CrossAxisAlignment.center,
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  SizedBox(height: 50),
+                  AppText(text: error.toString(), style: errorStyle),
+                  if (onRetry != null)
+                    AppButton(onTap: onRetry, text: retryTxt),
+                ],
+              ),
+            )
+          : SizedBox(child: AppText(text: previousValue.toString())),
     );
   }
 }

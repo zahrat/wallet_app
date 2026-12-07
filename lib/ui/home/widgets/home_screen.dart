@@ -4,7 +4,6 @@ import 'package:flutter_spinkit/flutter_spinkit.dart';
 import 'package:go_router/go_router.dart';
 import 'package:wallet_app/l10n/app_localizations.dart';
 import 'package:wallet_app/data/repositories/wallet_repository.dart';
-import 'package:wallet_app/providers/total_balance_provider.dart';
 import 'package:wallet_app/providers/wallet_provider.dart';
 import 'package:wallet_app/ui/core/theme/spacing.dart';
 import 'package:wallet_app/ui/core/ui/index.dart';
@@ -28,7 +27,6 @@ class HomeScreen extends ConsumerWidget {
     final onWalletSelect = ref
         .read(homeViewModelProvider.notifier)
         .changeWalletFileName;
-    final totalBalance = ref.watch(totalBalanceProvider);
 
     return AppContainer(
       body: SingleChildScrollView(
@@ -59,7 +57,7 @@ class HomeScreen extends ConsumerWidget {
                 walletAddress: wallet?.address ?? '',
                 onSelectWallet: onWalletSelect,
               ),
-              BalanceSection(balanceAsync: totalBalance),
+              BalanceSection(),
               YourAssets(
                 assets: wallet?.assets ?? [],
                 getAssetBalance: getAssetBalance,
