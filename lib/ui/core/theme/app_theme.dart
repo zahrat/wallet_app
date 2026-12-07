@@ -3,6 +3,7 @@ import 'package:wallet_app/ui/core/theme/anchor_menu_theme.dart';
 import 'package:wallet_app/ui/core/theme/app_colors_extension.dart';
 import 'package:wallet_app/ui/core/theme/list_item_theme.dart';
 import 'package:wallet_app/ui/core/theme/navigation_bar_theme.dart';
+import 'package:wallet_app/ui/core/theme/snackbar_theme.dart';
 import 'package:wallet_app/ui/core/theme/sort_and_filter_theme.dart';
 import 'package:wallet_app/ui/core/theme/text_theme.dart';
 
@@ -21,6 +22,7 @@ final lightTheme = ThemeData.light().copyWith(
     lightSortAndFilterTheme,
     lightAnchorMenuTheme,
   ],
+  snackBarTheme: lightSnackbarTheme,
 
   colorScheme: ColorScheme(
     brightness: Brightness.light,
@@ -58,6 +60,8 @@ final darkTheme = ThemeData.dark().copyWith(
     titleTextStyle: lightTextTheme.titleMedium!.copyWith(color: Colors.white),
     iconTheme: IconThemeData(color: Colors.white),
   ),
+
+  snackBarTheme: darkSnackbarTheme,
 
   extensions: <ThemeExtension<dynamic>>[
     darkAppColorExtension,
