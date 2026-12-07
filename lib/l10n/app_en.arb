@@ -15,5 +15,10 @@
   "assetDetail":"Asset Detail",
   "loadingWalletData":"Loading wallet data...",
   "retry":"Retry",
+  "noInternet":"Please check your internet connection.",
+  "requestTimeout":"The server did not respond. Please try again.",
+  "requestFailed":"Failed to retrieve data from the server.",
+  "requestCancelled":"The request was cancelled.",
+  "unknownError":"An unknown error occurred. Please try again.",
   "listIsEmpty":"List is empty"
 }

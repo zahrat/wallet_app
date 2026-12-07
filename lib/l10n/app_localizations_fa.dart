@@ -57,5 +57,20 @@ class AppLocalizationsFa extends AppLocalizations {
   String get retry => 'تلاش مجدد';
 
   @override
+  String get noInternet => 'اتصال اینترنت را بررسی کنید.';
+
+  @override
+  String get requestTimeout => 'پاسخی از سرور دریافت نشد. دوباره تلاش کنید.';
+
+  @override
+  String get requestFailed => 'دریافت اطلاعات از سرور ناموفق بود.';
+
+  @override
+  String get requestCancelled => 'درخواست لغو شد.';
+
+  @override
+  String get unknownError => 'خطای نامشخصی رخ داد. دوباره تلاش کنید.';
+
+  @override
   String get listIsEmpty => 'لیست خالی است!';
 }

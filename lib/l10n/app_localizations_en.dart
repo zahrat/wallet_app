@@ -57,5 +57,20 @@ class AppLocalizationsEn extends AppLocalizations {
   String get retry => 'Retry';
 
   @override
+  String get noInternet => 'Please check your internet connection.';
+
+  @override
+  String get requestTimeout => 'The server did not respond. Please try again.';
+
+  @override
+  String get requestFailed => 'Failed to retrieve data from the server.';
+
+  @override
+  String get requestCancelled => 'The request was cancelled.';
+
+  @override
+  String get unknownError => 'An unknown error occurred. Please try again.';
+
+  @override
   String get listIsEmpty => 'List is empty';
 }

@@ -194,6 +194,36 @@ abstract class AppLocalizations {
   /// **'Retry'**
   String get retry;
 
+  /// No description provided for @noInternet.
+  ///
+  /// In en, this message translates to:
+  /// **'Please check your internet connection.'**
+  String get noInternet;
+
+  /// No description provided for @requestTimeout.
+  ///
+  /// In en, this message translates to:
+  /// **'The server did not respond. Please try again.'**
+  String get requestTimeout;
+
+  /// No description provided for @requestFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Failed to retrieve data from the server.'**
+  String get requestFailed;
+
+  /// No description provided for @requestCancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'The request was cancelled.'**
+  String get requestCancelled;
+
+  /// No description provided for @unknownError.
+  ///
+  /// In en, this message translates to:
+  /// **'An unknown error occurred. Please try again.'**
+  String get unknownError;
+
   /// No description provided for @listIsEmpty.
   ///
   /// In en, this message translates to:
