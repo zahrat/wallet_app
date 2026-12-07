@@ -9,5 +9,7 @@ final currencyRepositoryProvider = FutureProvider.family<double, String>((
 ) async {
   final price = await CurrencyService.fetchPriceByAssetId(assetId);
 
+  final timer = Timer(const Duration(seconds: 5), () => ref.invalidateSelf());
+  ref.onDispose(() => timer.cancel());
   return price;
 });
