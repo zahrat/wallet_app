@@ -41,6 +41,7 @@ class AsyncValueView<T> extends StatelessWidget {
       // skipLoadingOnRefresh: true,
       // skipLoadingOnReload: true,
       data: data,
+      skipError: true,
       loading: () =>
           loadWidget ??
           const Row(
