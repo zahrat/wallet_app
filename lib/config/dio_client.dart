@@ -1,11 +1,15 @@
 import 'package:dio/dio.dart';
 
+const Duration timeOutDuration = Duration(seconds: 5);
+
 abstract final class DioClient {
   static Dio create() {
     final dio = Dio(
       BaseOptions(
         baseUrl: "https://api.coinpaprika.com/v1/",
-        connectTimeout: Duration(seconds: 4),
+        connectTimeout: timeOutDuration,
+        sendTimeout: timeOutDuration,
+        receiveTimeout: timeOutDuration,
         contentType: Headers.jsonContentType,
       ),
     );
