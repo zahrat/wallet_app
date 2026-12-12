@@ -20,5 +20,6 @@
   "requestFailed":"دریافت اطلاعات از سرور ناموفق بود.",
   "requestCancelled":"درخواست لغو شد.",
   "unknownError":"خطای نامشخصی رخ داد. دوباره تلاش کنید.",
-  "listIsEmpty":"لیست خالی است!"
+  "listIsEmpty":"لیست خالی است!",
+  "percentChange24h":"تغییرات ۲۴ ساعته"
 }

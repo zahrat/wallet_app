@@ -28,7 +28,7 @@ class HomeViewModel extends AsyncNotifier<WalletModel> {
       currencyRepositoryProvider(asset.id).future,
     );
 
-    return asset.balance * currencyPrice;
+    return asset.balance * (currencyPrice?.quotes.usd.price ?? 0);
   }
 
   void changeWalletFileName(String value) {

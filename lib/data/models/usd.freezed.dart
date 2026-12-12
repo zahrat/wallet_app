@@ -15,7 +15,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$Usd {
 
- double get price;
+ double get price;@JsonKey(name: 'percent_change_24h') double get percentChange24h;
 /// Create a copy of Usd
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -28,16 +28,16 @@ $UsdCopyWith<Usd> get copyWith => _$UsdCopyWithImpl<Usd>(this as Usd, _$identity
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is Usd&&(identical(other.price, price) || other.price == price));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is Usd&&(identical(other.price, price) || other.price == price)&&(identical(other.percentChange24h, percentChange24h) || other.percentChange24h == percentChange24h));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,price);
+int get hashCode => Object.hash(runtimeType,price,percentChange24h);
 
 @override
 String toString() {
-  return 'Usd(price: $price)';
+  return 'Usd(price: $price, percentChange24h: $percentChange24h)';
 }
 
 
@@ -48,7 +48,7 @@ abstract mixin class $UsdCopyWith<$Res>  {
   factory $UsdCopyWith(Usd value, $Res Function(Usd) _then) = _$UsdCopyWithImpl;
 @useResult
 $Res call({
- double price
+ double price,@JsonKey(name: 'percent_change_24h') double percentChange24h
 });
 
 
@@ -65,9 +65,10 @@ class _$UsdCopyWithImpl<$Res>
 
 /// Create a copy of Usd
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? price = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? price = null,Object? percentChange24h = null,}) {
   return _then(_self.copyWith(
 price: null == price ? _self.price : price // ignore: cast_nullable_to_non_nullable
+as double,percentChange24h: null == percentChange24h ? _self.percentChange24h : percentChange24h // ignore: cast_nullable_to_non_nullable
 as double,
   ));
 }
@@ -153,10 +154,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( double price)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( double price, @JsonKey(name: 'percent_change_24h')  double percentChange24h)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _Usd() when $default != null:
-return $default(_that.price);case _:
+return $default(_that.price,_that.percentChange24h);case _:
   return orElse();
 
 }
@@ -174,10 +175,10 @@ return $default(_that.price);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( double price)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( double price, @JsonKey(name: 'percent_change_24h')  double percentChange24h)  $default,) {final _that = this;
 switch (_that) {
 case _Usd():
-return $default(_that.price);case _:
+return $default(_that.price,_that.percentChange24h);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -194,10 +195,10 @@ return $default(_that.price);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( double price)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( double price, @JsonKey(name: 'percent_change_24h')  double percentChange24h)?  $default,) {final _that = this;
 switch (_that) {
 case _Usd() when $default != null:
-return $default(_that.price);case _:
+return $default(_that.price,_that.percentChange24h);case _:
   return null;
 
 }
@@ -209,10 +210,11 @@ return $default(_that.price);case _:
 @JsonSerializable()
 
 class _Usd implements Usd {
-  const _Usd({required this.price});
+  const _Usd({required this.price, @JsonKey(name: 'percent_change_24h') required this.percentChange24h});
   factory _Usd.fromJson(Map<String, dynamic> json) => _$UsdFromJson(json);
 
 @override final  double price;
+@override@JsonKey(name: 'percent_change_24h') final  double percentChange24h;
 
 /// Create a copy of Usd
 /// with the given fields replaced by the non-null parameter values.
@@ -227,16 +229,16 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _Usd&&(identical(other.price, price) || other.price == price));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _Usd&&(identical(other.price, price) || other.price == price)&&(identical(other.percentChange24h, percentChange24h) || other.percentChange24h == percentChange24h));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,price);
+int get hashCode => Object.hash(runtimeType,price,percentChange24h);
 
 @override
 String toString() {
-  return 'Usd(price: $price)';
+  return 'Usd(price: $price, percentChange24h: $percentChange24h)';
 }
 
 
@@ -247,7 +249,7 @@ abstract mixin class _$UsdCopyWith<$Res> implements $UsdCopyWith<$Res> {
   factory _$UsdCopyWith(_Usd value, $Res Function(_Usd) _then) = __$UsdCopyWithImpl;
 @override @useResult
 $Res call({
- double price
+ double price,@JsonKey(name: 'percent_change_24h') double percentChange24h
 });
 
 
@@ -264,9 +266,10 @@ class __$UsdCopyWithImpl<$Res>
 
 /// Create a copy of Usd
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? price = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? price = null,Object? percentChange24h = null,}) {
   return _then(_Usd(
 price: null == price ? _self.price : price // ignore: cast_nullable_to_non_nullable
+as double,percentChange24h: null == percentChange24h ? _self.percentChange24h : percentChange24h // ignore: cast_nullable_to_non_nullable
 as double,
   ));
 }

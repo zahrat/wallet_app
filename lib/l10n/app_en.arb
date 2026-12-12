@@ -20,5 +20,6 @@
   "requestFailed":"Failed to retrieve data from the server.",
   "requestCancelled":"The request was cancelled.",
   "unknownError":"An unknown error occurred. Please try again.",
-  "listIsEmpty":"List is empty"
+  "listIsEmpty":"List is empty",
+  "percentChange24h":"24 hour change"
 }

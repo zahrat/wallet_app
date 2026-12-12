@@ -6,8 +6,12 @@ part 'tickers_response.g.dart';
 
 @freezed
 abstract class TickersResponse with _$TickersResponse {
-  const factory TickersResponse({required String id, required Quotes quotes}) =
-      _TickersResponse;
+  const factory TickersResponse({
+    required String id,
+    required Quotes quotes,
+    required String name,
+    required String symbol,
+  }) = _TickersResponse;
 
   factory TickersResponse.fromJson(Map<String, dynamic> json) =>
       _$TickersResponseFromJson(json);

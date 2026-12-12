@@ -131,6 +131,7 @@ class TransactionItem extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.end,
           children: [
             AppText(
+              textDirection: TextDirection.ltr,
               text:
                   "${isSent ? '-' : '+'}${transaction.value} ${transaction.currency.name.toUpperCase()}",
             ),

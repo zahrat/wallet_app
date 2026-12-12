@@ -229,6 +229,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'List is empty'**
   String get listIsEmpty;
+
+  /// No description provided for @percentChange24h.
+  ///
+  /// In en, this message translates to:
+  /// **'24 hour change'**
+  String get percentChange24h;
 }
 
 class _AppLocalizationsDelegate

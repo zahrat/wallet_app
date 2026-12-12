@@ -15,7 +15,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$TickersResponse {
 
- String get id; Quotes get quotes;
+ String get id; Quotes get quotes; String get name; String get symbol;
 /// Create a copy of TickersResponse
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -28,16 +28,16 @@ $TickersResponseCopyWith<TickersResponse> get copyWith => _$TickersResponseCopyW
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is TickersResponse&&(identical(other.id, id) || other.id == id)&&(identical(other.quotes, quotes) || other.quotes == quotes));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is TickersResponse&&(identical(other.id, id) || other.id == id)&&(identical(other.quotes, quotes) || other.quotes == quotes)&&(identical(other.name, name) || other.name == name)&&(identical(other.symbol, symbol) || other.symbol == symbol));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,quotes);
+int get hashCode => Object.hash(runtimeType,id,quotes,name,symbol);
 
 @override
 String toString() {
-  return 'TickersResponse(id: $id, quotes: $quotes)';
+  return 'TickersResponse(id: $id, quotes: $quotes, name: $name, symbol: $symbol)';
 }
 
 
@@ -48,7 +48,7 @@ abstract mixin class $TickersResponseCopyWith<$Res>  {
   factory $TickersResponseCopyWith(TickersResponse value, $Res Function(TickersResponse) _then) = _$TickersResponseCopyWithImpl;
 @useResult
 $Res call({
- String id, Quotes quotes
+ String id, Quotes quotes, String name, String symbol
 });
 
 
@@ -65,11 +65,13 @@ class _$TickersResponseCopyWithImpl<$Res>
 
 /// Create a copy of TickersResponse
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? quotes = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? quotes = null,Object? name = null,Object? symbol = null,}) {
   return _then(_self.copyWith(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,quotes: null == quotes ? _self.quotes : quotes // ignore: cast_nullable_to_non_nullable
-as Quotes,
+as Quotes,name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
+as String,symbol: null == symbol ? _self.symbol : symbol // ignore: cast_nullable_to_non_nullable
+as String,
   ));
 }
 /// Create a copy of TickersResponse
@@ -163,10 +165,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  Quotes quotes)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  Quotes quotes,  String name,  String symbol)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _TickersResponse() when $default != null:
-return $default(_that.id,_that.quotes);case _:
+return $default(_that.id,_that.quotes,_that.name,_that.symbol);case _:
   return orElse();
 
 }
@@ -184,10 +186,10 @@ return $default(_that.id,_that.quotes);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  Quotes quotes)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  Quotes quotes,  String name,  String symbol)  $default,) {final _that = this;
 switch (_that) {
 case _TickersResponse():
-return $default(_that.id,_that.quotes);case _:
+return $default(_that.id,_that.quotes,_that.name,_that.symbol);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -204,10 +206,10 @@ return $default(_that.id,_that.quotes);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  Quotes quotes)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  Quotes quotes,  String name,  String symbol)?  $default,) {final _that = this;
 switch (_that) {
 case _TickersResponse() when $default != null:
-return $default(_that.id,_that.quotes);case _:
+return $default(_that.id,_that.quotes,_that.name,_that.symbol);case _:
   return null;
 
 }
@@ -219,11 +221,13 @@ return $default(_that.id,_that.quotes);case _:
 @JsonSerializable()
 
 class _TickersResponse implements TickersResponse {
-  const _TickersResponse({required this.id, required this.quotes});
+  const _TickersResponse({required this.id, required this.quotes, required this.name, required this.symbol});
   factory _TickersResponse.fromJson(Map<String, dynamic> json) => _$TickersResponseFromJson(json);
 
 @override final  String id;
 @override final  Quotes quotes;
+@override final  String name;
+@override final  String symbol;
 
 /// Create a copy of TickersResponse
 /// with the given fields replaced by the non-null parameter values.
@@ -238,16 +242,16 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _TickersResponse&&(identical(other.id, id) || other.id == id)&&(identical(other.quotes, quotes) || other.quotes == quotes));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _TickersResponse&&(identical(other.id, id) || other.id == id)&&(identical(other.quotes, quotes) || other.quotes == quotes)&&(identical(other.name, name) || other.name == name)&&(identical(other.symbol, symbol) || other.symbol == symbol));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,quotes);
+int get hashCode => Object.hash(runtimeType,id,quotes,name,symbol);
 
 @override
 String toString() {
-  return 'TickersResponse(id: $id, quotes: $quotes)';
+  return 'TickersResponse(id: $id, quotes: $quotes, name: $name, symbol: $symbol)';
 }
 
 
@@ -258,7 +262,7 @@ abstract mixin class _$TickersResponseCopyWith<$Res> implements $TickersResponse
   factory _$TickersResponseCopyWith(_TickersResponse value, $Res Function(_TickersResponse) _then) = __$TickersResponseCopyWithImpl;
 @override @useResult
 $Res call({
- String id, Quotes quotes
+ String id, Quotes quotes, String name, String symbol
 });
 
 
@@ -275,11 +279,13 @@ class __$TickersResponseCopyWithImpl<$Res>
 
 /// Create a copy of TickersResponse
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? quotes = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? quotes = null,Object? name = null,Object? symbol = null,}) {
   return _then(_TickersResponse(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,quotes: null == quotes ? _self.quotes : quotes // ignore: cast_nullable_to_non_nullable
-as Quotes,
+as Quotes,name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
+as String,symbol: null == symbol ? _self.symbol : symbol // ignore: cast_nullable_to_non_nullable
+as String,
   ));
 }
 

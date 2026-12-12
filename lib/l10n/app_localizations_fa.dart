@@ -73,4 +73,7 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get listIsEmpty => 'لیست خالی است!';
+
+  @override
+  String get percentChange24h => 'تغییرات ۲۴ ساعته';
 }

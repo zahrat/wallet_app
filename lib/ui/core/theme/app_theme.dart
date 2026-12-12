@@ -22,7 +22,7 @@ final lightTheme = ThemeData.light().copyWith(
     lightSortAndFilterTheme,
     lightAnchorMenuTheme,
   ],
-  snackBarTheme: lightSnackbarTheme,
+  snackBarTheme: snackbarTheme,
 
   colorScheme: ColorScheme(
     brightness: Brightness.light,
@@ -61,7 +61,7 @@ final darkTheme = ThemeData.dark().copyWith(
     iconTheme: IconThemeData(color: Colors.white),
   ),
 
-  snackBarTheme: darkSnackbarTheme,
+  snackBarTheme: snackbarTheme,
 
   extensions: <ThemeExtension<dynamic>>[
     darkAppColorExtension,

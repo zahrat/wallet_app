@@ -73,4 +73,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get listIsEmpty => 'List is empty';
+
+  @override
+  String get percentChange24h => '24 hour change';
 }

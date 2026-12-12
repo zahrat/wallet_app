@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:wallet_app/data/repositories/currency_repository.dart';
 import 'package:wallet_app/extensions/number_extension.dart';
 import 'package:wallet_app/l10n/app_localizations.dart';
 import 'package:wallet_app/providers/total_balance_provider.dart';
@@ -22,7 +23,7 @@ class BalanceSection extends ConsumerWidget {
         ref,
         previous,
         next,
-        () => totalBalanceProvider.retry,
+        () => ref.invalidate(currencyRepositoryProvider),
       );
     });
 
@@ -36,7 +37,7 @@ class BalanceSection extends ConsumerWidget {
           ),
           AsyncValueView<double>(
             value: balanceAsync,
-            onRetry: () => ref.invalidate(totalBalanceProvider),
+            onRetry: () => ref.invalidate(currencyRepositoryProvider),
             showError: false,
             previousValue: previousValue,
             data: (balance) => AppText(
