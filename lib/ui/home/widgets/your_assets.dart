@@ -60,7 +60,7 @@ class _YourAssetsState extends State<YourAssets> {
 
                         return CurrencyItem(
                           asset: asset,
-                          balance: balance ?? 0,
+                          balance: balance,
                           onTapAsset: () => onTap(asset),
                           loadingBalance:
                               snapshot.connectionState ==
@@ -82,12 +82,12 @@ class CurrencyItem extends StatelessWidget {
   const CurrencyItem({
     super.key,
     required this.asset,
-    required this.balance,
+    this.balance,
     this.onTapAsset,
     this.loadingBalance = true,
   });
   final Asset asset;
-  final double balance;
+  final double? balance;
   final void Function()? onTapAsset;
   final bool loadingBalance;
 
@@ -141,8 +141,9 @@ class CurrencyItem extends StatelessWidget {
                 loadingBalance
                     ? const LoadIndicator()
                     : AppText(
-                        text:
-                            "\$${double.parse(balance.toStringAsFixed(2)).separateByComma()}",
+                        text: balance != null
+                            ? "\$${double.parse(balance!.toStringAsFixed(2)).separateByComma()}"
+                            : "-",
                         style: listItemStyles.listItemTitle,
                       ),
                 const Icon(Icons.keyboard_arrow_right_outlined),
