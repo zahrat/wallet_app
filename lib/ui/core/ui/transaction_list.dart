@@ -58,7 +58,7 @@ class TransactionList extends StatelessWidget {
                             return TransactionItem(
                               transaction: transaction,
                               isSent: isSent,
-                              balance: snapshot.hasData ? balance : 0,
+                              balance: balance,
                               loadingBalance:
                                   snapshot.connectionState ==
                                       ConnectionState.waiting &&
@@ -79,13 +79,13 @@ class TransactionItem extends StatelessWidget {
     super.key,
     required this.transaction,
     required this.isSent,
-    required this.balance,
+    this.balance,
     this.loadingBalance = true,
   });
 
   final Transaction transaction;
   final bool isSent;
-  final double balance;
+  final double? balance;
   final bool loadingBalance;
 
   @override
@@ -138,8 +138,9 @@ class TransactionItem extends StatelessWidget {
             loadingBalance
                 ? const LoadIndicator()
                 : AppText(
-                    text:
-                        "\$${double.parse(balance.toStringAsFixed(2)).separateByComma()}",
+                    text: balance != null
+                        ? "\$${double.parse(balance!.toStringAsFixed(2)).separateByComma()}"
+                        : "-",
                     style: TextStyle(color: Colors.blueGrey),
                   ),
           ],
