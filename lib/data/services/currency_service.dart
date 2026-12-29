@@ -13,13 +13,9 @@ class CurrencyService {
     }
   }
 
-  static Future<TickersResponse?> fetchAssetByAssetId(String assetId) async {
+  static Future<TickersResponse> fetchAssetByAssetId(String assetId) async {
     Response response = await dioClient.get("tickers/$assetId");
-    try {
-      final tickersResponse = TickersResponse.fromJson(response.data);
-      return tickersResponse;
-    } catch (e) {
-      return null;
-    }
+    final tickersResponse = TickersResponse.fromJson(response.data);
+    return tickersResponse;
   }
 }
