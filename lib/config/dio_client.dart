@@ -1,6 +1,6 @@
 import 'package:dio/dio.dart';
 
-const Duration timeOutDuration = Duration(seconds: 5);
+const Duration timeOutDuration = Duration(seconds: 8);
 
 abstract final class DioClient {
   static Dio create() {
