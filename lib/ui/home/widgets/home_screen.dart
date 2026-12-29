@@ -59,6 +59,7 @@ class HomeScreen extends ConsumerWidget {
               ),
               BalanceSection(),
               YourAssets(
+                key: ValueKey(wallet.address),
                 assets: wallet?.assets ?? [],
                 getAssetBalance: getAssetBalance,
               ),

@@ -11,7 +11,7 @@ import 'package:wallet_app/ui/home/widgets/section_label.dart';
 
 import '../../core/ui/index.dart';
 
-class YourAssets extends StatelessWidget {
+class YourAssets extends StatefulWidget {
   const YourAssets({
     super.key,
     required this.assets,
@@ -21,8 +21,16 @@ class YourAssets extends StatelessWidget {
   final Future<double> Function(Currency currency) getAssetBalance;
 
   @override
+  State<YourAssets> createState() => _YourAssetsState();
+}
+
+class _YourAssetsState extends State<YourAssets> {
+  final _lastBalances = <String, double>{};
+
+  @override
   Widget build(BuildContext context) {
     final localizations = AppLocalizations.of(context);
+    final assets = widget.assets;
 
     void onTap(Asset asset) {
       context.push('home/assetDetail', extra: asset);
@@ -39,26 +47,27 @@ class YourAssets extends StatelessWidget {
               : ListView.builder(
                   shrinkWrap: true,
                   itemBuilder: (context, index) {
-                    return FutureBuilder(
-                      future: getAssetBalance(assets[index].currency),
-                      builder:
-                          (
-                            BuildContext context,
-                            AsyncSnapshot<dynamic> snapshot,
-                          ) {
-                            final asset = assets[index];
-                            final balance = snapshot.data;
+                    final asset = assets[index];
+                    return FutureBuilder<double>(
+                      key: ValueKey(asset.id),
+                      future: widget.getAssetBalance(asset.currency),
+                      builder: (context, snapshot) {
+                        if (snapshot.connectionState == ConnectionState.done &&
+                            snapshot.hasData) {
+                          _lastBalances[asset.id] = snapshot.data!;
+                        }
+                        final balance = _lastBalances[asset.id];
 
-                            return CurrencyItem(
-                              asset: asset,
-                              balance: snapshot.hasData ? balance : 0,
-                              onTapAsset: () => onTap(asset),
-                              loadingBalance:
-                                  snapshot.connectionState ==
-                                      ConnectionState.waiting &&
-                                  !snapshot.hasData,
-                            );
-                          },
+                        return CurrencyItem(
+                          asset: asset,
+                          balance: balance ?? 0,
+                          onTapAsset: () => onTap(asset),
+                          loadingBalance:
+                              snapshot.connectionState ==
+                                  ConnectionState.waiting &&
+                              balance == null,
+                        );
+                      },
                     );
                   },
                   itemCount: assets.length,
