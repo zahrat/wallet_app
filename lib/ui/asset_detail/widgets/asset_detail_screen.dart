@@ -36,7 +36,6 @@ class AssetDetailScreen extends ConsumerWidget {
     final ticker = ref.watch(tickerProvider);
     final wallet = ref.watch(transactionViewModelProvider);
     final viewModel = ref.read(transactionViewModelProvider.notifier);
-    final getAssetBalance = viewModel.getAssetBalance;
     final transactions = viewModel.getTransactions(currency: asset.currency);
 
     return AppContainer(
@@ -75,7 +74,6 @@ class AssetDetailScreen extends ConsumerWidget {
               data: (loadedWallet) => TransactionList(
                 transactions: transactions,
                 walletAddress: loadedWallet.address,
-                getAssetBalance: getAssetBalance,
                 label: localizations.transactions,
               ),
             ),

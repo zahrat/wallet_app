@@ -1,9 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:wallet_app/data/models/asset.dart';
-import 'package:wallet_app/data/models/currency.dart';
 import 'package:wallet_app/extensions/number_extension.dart';
 import 'package:wallet_app/l10n/app_localizations.dart';
+import 'package:wallet_app/providers/usd_value_provider.dart';
 import 'package:wallet_app/ui/core/theme/index.dart';
 import 'package:wallet_app/ui/core/ui/list_empty_state.dart';
 import 'package:wallet_app/ui/core/ui/photo_hero.dart';
@@ -11,26 +12,13 @@ import 'package:wallet_app/ui/home/widgets/section_label.dart';
 
 import '../../core/ui/index.dart';
 
-class YourAssets extends StatefulWidget {
-  const YourAssets({
-    super.key,
-    required this.assets,
-    required this.getAssetBalance,
-  });
+class YourAssets extends StatelessWidget {
+  const YourAssets({super.key, required this.assets});
   final List<Asset> assets;
-  final Future<double> Function(Currency currency) getAssetBalance;
-
-  @override
-  State<YourAssets> createState() => _YourAssetsState();
-}
-
-class _YourAssetsState extends State<YourAssets> {
-  final _lastBalances = <String, double>{};
 
   @override
   Widget build(BuildContext context) {
     final localizations = AppLocalizations.of(context);
-    final assets = widget.assets;
 
     void onTap(Asset asset) {
       context.push('home/assetDetail', extra: asset);
@@ -48,24 +36,21 @@ class _YourAssetsState extends State<YourAssets> {
                   shrinkWrap: true,
                   itemBuilder: (context, index) {
                     final asset = assets[index];
-                    return FutureBuilder<double>(
+                    return Consumer(
                       key: ValueKey(asset.id),
-                      future: widget.getAssetBalance(asset.currency),
-                      builder: (context, snapshot) {
-                        if (snapshot.connectionState == ConnectionState.done &&
-                            snapshot.hasData) {
-                          _lastBalances[asset.id] = snapshot.data!;
-                        }
-                        final balance = _lastBalances[asset.id];
-
+                      builder: (context, ref, child) {
+                        final usdValue = ref.watch(
+                          usdValueProvider((
+                            currency: asset.currency,
+                            amount: asset.balance,
+                          )),
+                        );
                         return CurrencyItem(
                           asset: asset,
-                          balance: balance,
                           onTapAsset: () => onTap(asset),
+                          balance: usdValue.value,
                           loadingBalance:
-                              snapshot.connectionState ==
-                                  ConnectionState.waiting &&
-                              balance == null,
+                              usdValue.isLoading && !usdValue.hasValue,
                         );
                       },
                     );

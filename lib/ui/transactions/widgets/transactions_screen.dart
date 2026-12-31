@@ -28,9 +28,6 @@ class _TransactionsScreenState extends ConsumerState<TransactionsScreen> {
     final localizations = AppLocalizations.of(context);
 
     final wallet = ref.watch(transactionViewModelProvider);
-    final getAssetBalance = ref
-        .read(transactionViewModelProvider.notifier)
-        .getAssetBalance;
     final transactions = ref
         .watch(transactionViewModelProvider.notifier)
         .getTransactions(
@@ -69,7 +66,6 @@ class _TransactionsScreenState extends ConsumerState<TransactionsScreen> {
             TransactionList(
               transactions: transactions,
               walletAddress: wallet.value?.address ?? '',
-              getAssetBalance: getAssetBalance,
               label: localizations!.transactions,
             ),
           ],

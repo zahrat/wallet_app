@@ -21,9 +21,6 @@ class HomeScreen extends ConsumerWidget {
     final textTitleStyle = Theme.of(context).textTheme.titleMedium;
 
     final wallet = ref.watch(homeViewModelProvider);
-    final getAssetBalance = ref
-        .read(homeViewModelProvider.notifier)
-        .getAssetBalance;
     final onWalletSelect = ref
         .read(homeViewModelProvider.notifier)
         .changeWalletFileName;
@@ -61,14 +58,12 @@ class HomeScreen extends ConsumerWidget {
               YourAssets(
                 key: ValueKey(wallet.address),
                 assets: wallet?.assets ?? [],
-                getAssetBalance: getAssetBalance,
               ),
               TransactionList(
                 transactions: wallet.transactions.isNotEmpty
                     ? wallet.transactions.take(3).toList()
                     : [],
                 walletAddress: wallet?.address ?? '',
-                getAssetBalance: getAssetBalance,
                 onSeeAll: () => StatefulNavigationShell.of(context).goBranch(1),
               ),
             ],

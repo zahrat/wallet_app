@@ -5,7 +5,6 @@ import 'package:wallet_app/data/models/asset.dart';
 import 'package:wallet_app/data/models/currency.dart';
 import 'package:wallet_app/data/models/transaction.dart';
 import 'package:wallet_app/data/models/wallet_model.dart';
-import 'package:wallet_app/data/repositories/currency_repository.dart';
 import 'package:wallet_app/providers/wallet_provider.dart';
 import 'package:wallet_app/ui/transactions/constants/sort_enum.dart';
 import 'package:wallet_app/ui/transactions/constants/transaction_type_enum.dart';
@@ -53,23 +52,6 @@ class TransactionViewModel extends AsyncNotifier<WalletModel> {
           .toList();
     }
     return sortedTransactions;
-  }
-
-  Future<double> getAssetBalance(Currency currency) async {
-    final wallet = state.value;
-    if (wallet == null) {
-      throw Exception('Wallet not loaded');
-    }
-
-    final asset = wallet.assets.firstWhere(
-      (asset) => asset.currency == currency,
-      orElse: () => throw Exception('Asset not found'),
-    );
-
-    final currencyPrice = await ref.watch(
-      currencyRepositoryProvider(asset.id).future,
-    );
-    return asset.balance * (currencyPrice?.quotes.usd.price ?? 0);
   }
 }
 

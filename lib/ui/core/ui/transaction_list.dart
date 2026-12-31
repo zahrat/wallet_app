@@ -1,8 +1,9 @@
 import 'package:flutter/material.dart';
-import 'package:wallet_app/data/models/currency.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:wallet_app/data/models/transaction.dart';
 import 'package:wallet_app/extensions/number_extension.dart';
 import 'package:wallet_app/l10n/app_localizations.dart';
+import 'package:wallet_app/providers/usd_value_provider.dart';
 import 'package:wallet_app/ui/core/theme/index.dart';
 import 'package:wallet_app/ui/core/ui/list_empty_state.dart';
 import 'package:wallet_app/ui/home/widgets/section_label.dart';
@@ -14,13 +15,11 @@ class TransactionList extends StatelessWidget {
     super.key,
     required this.transactions,
     required this.walletAddress,
-    required this.getAssetBalance,
     this.label,
     this.onSeeAll,
   });
   final List<Transaction> transactions;
   final String walletAddress;
-  final Future<double> Function(Currency currency) getAssetBalance;
   final String? label;
   final void Function()? onSeeAll;
 
@@ -44,27 +43,23 @@ class TransactionList extends StatelessWidget {
                   itemCount: transactions.length,
                   separatorBuilder: (context, index) => const Divider(),
                   itemBuilder: (context, index) {
-                    return FutureBuilder(
-                      future: getAssetBalance(transactions[index].currency),
-                      builder:
-                          (
-                            BuildContext context,
-                            AsyncSnapshot<dynamic> snapshot,
-                          ) {
-                            final transaction = transactions[index];
-                            final isSent = transaction.from == walletAddress;
-                            final balance = snapshot.data;
-
-                            return TransactionItem(
-                              transaction: transaction,
-                              isSent: isSent,
-                              balance: balance,
-                              loadingBalance:
-                                  snapshot.connectionState ==
-                                      ConnectionState.waiting &&
-                                  !snapshot.hasData,
-                            );
-                          },
+                    final transaction = transactions[index];
+                    return Consumer(
+                      builder: (context, ref, child) {
+                        final usdValue = ref.watch(
+                          usdValueProvider((
+                            currency: transaction.currency,
+                            amount: transaction.value,
+                          )),
+                        );
+                        return TransactionItem(
+                          transaction: transaction,
+                          isSent: transaction.from == walletAddress,
+                          balance: usdValue.value,
+                          loadingBalance:
+                              usdValue.isLoading && !usdValue.hasValue,
+                        );
+                      },
                     );
                   },
                 ),
